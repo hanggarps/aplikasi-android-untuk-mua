@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+def ks = new Properties()
+if (rootProject.file('keystore.properties').exists()) ks.load(new FileInputStream(rootProject.file('keystore.properties')))
+android {
+    signingConfigs {
+        release {
+            if (ks['storeFile']) {
+                storeFile file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+    namespace 'id.muajadwal'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'id.muajadwal'
+        minSdk 24
+        targetSdk 35
+        versionCode 2
+        versionName '1.1'
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig ks['storeFile'] ? signingConfigs.release : signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

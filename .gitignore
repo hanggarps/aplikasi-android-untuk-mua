@@ -1,0 +1,16 @@
+# Build
+build/
+app/build/
+.gradle/
+local.properties
+*.apk
+*.aab
+
+# Rahasia: kunci tanda tangan aplikasi, jangan diunggah
+*.keystore
+*.jks
+keystore.properties
+
+.idea/
+*.iml
+.DS_Store
